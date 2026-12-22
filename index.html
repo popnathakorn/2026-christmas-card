@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500&family=Berkshire+Swash&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500&family=Berkshire+Swash&family=Sacramento&display=swap" rel="stylesheet">
 <style>
   :root {
     --night: #14263f;
@@ -42,7 +42,7 @@
   /* snowy ground runs the full width behind the house */
   main::after {
     content: ""; position: absolute; z-index: 0;
-    left: -10%; right: -10%; bottom: 0; height: 13vh;
+    left: -10%; right: -10%; bottom: 0; height: 15vh;
     background: var(--snow); border-radius: 50% 50% 0 0 / 34% 34% 0 0;
   }
 
@@ -62,7 +62,7 @@
   .js .step.on { opacity: 1; }
 
   .scene { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: center; }
-  .stage { position: relative; width: min(100vw, 68vh); max-width: 720px; }
+  .stage { position: relative; container-type: inline-size; width: min(100vw, 68vh); max-width: 720px; }
   svg { display: block; width: 100%; height: auto; overflow: visible; }
 
   .lit { transition: opacity 1.1s ease; }
@@ -89,6 +89,19 @@
 
   .knocking { animation: knock .22s ease 3; }
   @keyframes knock { 50% { transform: translateX(2.5px); } }
+
+  /* Signature, traced in the snow from left to right */
+  .sign {
+    position: absolute; left: 0; right: 0; bottom: 9.5%;
+    width: fit-content; margin: 0 auto; padding: 0 .3em;
+    font: 400 8.6cqw/1.2 Sacramento, "Segoe Script", cursive; white-space: nowrap;
+    color: #34507c; -webkit-text-stroke: .02em #34507c;
+    text-shadow: 0 .05em 0 #fff;
+    pointer-events: none;
+    clip-path: inset(-20% 0 -20% 0);
+  }
+  .js .sign { clip-path: inset(-20% 100% -20% 0); }
+  .js .sign.on { clip-path: inset(-20% 0 -20% 0); transition: clip-path 1.9s ease-in-out; }
 
   /* The door itself is the button; the label sits on the snow below it */
   #knock {
@@ -117,12 +130,12 @@
     .message { align-self: center; padding: 1rem 0 12vh 1.5rem; }
     h1 { font-size: 2.4rem; }
     .wish { font-size: 1.15rem; }
-    .stage { width: min(50vw, 105vh); }
+    .stage { width: min(50vw, 94vh); }
   }
   @media (prefers-reduced-motion: reduce) {
     .bulb, .laugh, .knocking { animation: none; }
     .smoke { display: none; }
-    .step, .lit { transition: none; }
+    .step, .lit, .js .sign.on { transition: none; }
   }
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -142,7 +155,7 @@
 
   <div class="scene">
     <div class="stage">
-      <svg viewBox="-10 0 620 580" role="img" aria-label="A snow-covered house at night. Its windows light up to show children laughing, a table set for dinner, and a family together.">
+      <svg viewBox="-10 0 620 630" role="img" aria-label="A snow-covered house at night. Its windows light up to show children laughing, a table set for dinner, and a family together.">
         <defs>
           <radialGradient id="pool"><stop offset="0" stop-color="#ffc766" stop-opacity=".75"/><stop offset="1" stop-color="#ffc766" stop-opacity="0"/></radialGradient>
           <clipPath id="cA"><circle cx="300" cy="196" r="36"/></clipPath>
@@ -246,10 +259,11 @@
         </g>
 
         <!-- snow around the house, with window light falling on it -->
-        <path d="M-200 585Q-60 482 110 478q70 8 190 4 130-4 200-4Q680 482 800 585Z" fill="#dfe8f2"/>
+        <path d="M-200 635Q-60 482 110 478q70 8 190 4 130-4 200-4Q680 482 800 635Z" fill="#dfe8f2"/>
         <ellipse class="lit" data-at="2" cx="195" cy="500" rx="80" ry="15" fill="url(#pool)"/>
         <ellipse class="lit" data-at="3" cx="405" cy="500" rx="80" ry="15" fill="url(#pool)"/>
       </svg>
+      <p class="sign" data-at="5">With love, Pop</p>
       <button id="knock" type="button"><span>Knock on the door</span></button>
     </div>
   </div>
@@ -264,7 +278,7 @@
   const label = button.querySelector('span');
   const door = document.getElementById('door');
   const parts = [...document.querySelectorAll('[data-at]')];
-  const times = [900, 2300, 3900, 5400, 7200];
+  const times = [900, 2300, 3900, 5400, 7200, 8400];
 
   button.addEventListener('click', () => {
     button.disabled = true;
@@ -277,7 +291,7 @@
       door.classList.remove('knocking');
       label.textContent = 'Knock again';
       button.disabled = false;
-    }, 9500);
+    }, 10600);
   });
 
   // Snow
